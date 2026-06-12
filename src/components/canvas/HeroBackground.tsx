@@ -14,6 +14,7 @@ const vertexShader = `
 const fragmentShader = `
   uniform float uTime;
   uniform vec2 uResolution;
+  uniform vec2 uMouse;
   varying vec2 vUv;
 
   // Organic Simplex Noise
@@ -46,15 +47,26 @@ const fragmentShader = `
 
   void main() {
     vec2 uv = vUv;
-    float n1 = snoise(vec2(uv.x * 1.5 + uTime * 0.1, uv.y * 1.2 + uTime * 0.05));
-    float n2 = snoise(vec2(uv.x * 2.0 - uTime * 0.05, uv.y * 1.8 + uTime * 0.03));
+    vec2 mOffset = uMouse * 0.15;
     
-    vec3 color1 = vec3(0.02, 0.04, 0.15); // Deep navy
-    vec3 color2 = vec3(0.18, 0.42, 1.00); // Electric blue
-    vec3 color3 = vec3(0.01, 0.01, 0.02); // Near black
+    float n1 = snoise(vec2(uv.x * 1.3 + uTime * 0.06 - mOffset.x, uv.y * 1.1 + uTime * 0.04 - mOffset.y));
+    float n2 = snoise(vec2(uv.x * 1.7 - uTime * 0.04 + mOffset.x * 0.5, uv.y * 1.5 + uTime * 0.03 + mOffset.y * 0.5));
+    
+    vec3 color1 = vec3(0.08, 0.01, 0.01); // Deep wine/burgundy red
+    vec3 color2 = vec3(0.90, 0.17, 0.12); // Vibrant crimson/red
+    vec3 color3 = vec3(0.02, 0.01, 0.01); // Near black
+    vec3 color4 = vec3(1.00, 0.42, 0.29); // Vibrant orange-red highlight
 
-    vec3 finalColor = mix(color3, mix(color1, color2, n1 * 0.5 + 0.5), n2 * 0.5 + 0.5);
-    gl_FragColor = vec4(finalColor, 0.7);
+    vec3 m1 = mix(color1, color2, n1 * 0.5 + 0.5);
+    vec3 m2 = mix(color3, color4, n2 * 0.5 + 0.5);
+    vec3 finalColor = mix(m1, m2, (n1 + n2) * 0.25 + 0.5);
+    
+    // Smooth spotlight glow following the mouse position
+    float distToMouse = length(uv - (uMouse * 0.5 + 0.5));
+    float glow = smoothstep(0.7, 0.0, distToMouse) * 0.18;
+    finalColor += color4 * glow;
+    
+    gl_FragColor = vec4(finalColor, 0.85);
   }
 `;
 
@@ -64,12 +76,20 @@ function ShaderBackgroundMaterial() {
   useFrame((state) => {
     if (materialRef.current) {
       materialRef.current.uniforms.uTime.value = state.clock.getElapsedTime();
+      
+      const targetX = state.pointer.x;
+      const targetY = state.pointer.y;
+      
+      const currentMouse = materialRef.current.uniforms.uMouse.value;
+      currentMouse.x = THREE.MathUtils.lerp(currentMouse.x, targetX, 0.05);
+      currentMouse.y = THREE.MathUtils.lerp(currentMouse.y, targetY, 0.05);
     }
   });
 
   const uniforms = useRef({
     uTime: { value: 0 },
-    uResolution: { value: new THREE.Vector2(800, 600) }
+    uResolution: { value: new THREE.Vector2(800, 600) },
+    uMouse: { value: new THREE.Vector2(0, 0) }
   });
 
   return (

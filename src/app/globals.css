@@ -9,12 +9,12 @@
   --color-text-secondary: #888888;
   --color-text-muted: #444444;
 
-  --color-accent-blue: #2D6BFF;
-  --color-accent-blue-light: #5B8EFF;
-  --color-accent-blue-glow: rgba(45, 107, 255, 0.15);
+  --color-accent-blue: #E62B1E;
+  --color-accent-blue-light: #FF6B4A;
+  --color-accent-blue-glow: rgba(230, 43, 30, 0.15);
 
   --color-border: rgba(255, 255, 255, 0.06);
-  --color-border-active: rgba(45, 107, 255, 0.4);
+  --color-border-active: rgba(230, 43, 30, 0.4);
 
   --font-display: var(--font-syne), sans-serif;
   --font-body: var(--font-inter), sans-serif;
