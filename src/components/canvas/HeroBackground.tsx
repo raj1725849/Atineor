@@ -70,10 +70,10 @@ const fragmentShader = `
     float n1 = snoise(vec2(uv.x * 1.3 + uTime * 0.06 - mOffset.x, uv.y * 1.1 + uTime * 0.04 - mOffset.y));
     float n2 = snoise(vec2(uv.x * 1.7 - uTime * 0.04 + mOffset.x * 0.5, uv.y * 1.5 + uTime * 0.03 + mOffset.y * 0.5));
     
-    vec3 color1 = vec3(0.08, 0.01, 0.01); // Deep wine/burgundy red
-    vec3 color2 = vec3(0.90, 0.17, 0.12); // Vibrant crimson/red
-    vec3 color3 = vec3(0.02, 0.01, 0.01); // Near black
-    vec3 color4 = vec3(1.00, 0.42, 0.29); // Vibrant orange-red highlight
+    vec3 color1 = vec3(0.02, 0.04, 0.15); // Deep navy
+    vec3 color2 = vec3(0.18, 0.42, 1.00); // Electric blue
+    vec3 color3 = vec3(0.01, 0.01, 0.02); // Near black
+    vec3 color4 = vec3(0.36, 0.56, 1.00); // Glowing light blue highlight
 
     vec3 m1 = mix(color1, color2, n1 * 0.5 + 0.5);
     vec3 m2 = mix(color3, color4, n2 * 0.5 + 0.5);
@@ -127,17 +127,23 @@ function ShaderBackgroundMaterial() {
 
 export default function HeroBackground() {
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(media.matches);
+    
+    setIsMobile(window.innerWidth < 768);
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   if (reducedMotion) return <div className="absolute inset-0 bg-[#0A0A0A] opacity-100" />;
 
   return (
     <div className="absolute inset-0 w-full h-full z-0 opacity-70 pointer-events-none">
-      <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1.5]}>
+      <Canvas camera={{ position: [0, 0, 1] }} dpr={isMobile ? 0.75 : [1, 1.5]}>
         <ShaderBackgroundMaterial />
       </Canvas>
     </div>

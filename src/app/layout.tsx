@@ -53,7 +53,7 @@ export default function RootLayout({
         <ScrollProgress />
         <Navigation />
         <PageTransition>
-          <main className="flex-grow pt-[72px]">
+          <main className="relative z-10 bg-bg-primary pt-[72px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             {children}
           </main>
         </PageTransition>

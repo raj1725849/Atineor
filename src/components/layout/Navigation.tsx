@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MagneticButton from '../ui/MagneticButton';
 import { Menu, X } from 'lucide-react';
+import gsap from 'gsap';
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -17,6 +18,31 @@ export default function Navigation() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      gsap.to('.mobile-link-item', {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.1
+      });
+    } else {
+      document.body.style.overflow = '';
+      gsap.to('.mobile-link-item', {
+        y: '100%',
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power3.in'
+      });
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   const navLinks = [
     { name: 'Services', href: '/services' },
@@ -78,32 +104,41 @@ export default function Navigation() {
       </button>
 
       {/* Mobile menu overlay */}
-      {isOpen && (
-        <div className="fixed inset-0 bg-bg-primary z-[2000] flex flex-col justify-center px-10">
-          <button className="absolute top-6 right-6 text-text-primary" onClick={() => setIsOpen(false)}>
-            <X size={32} />
-          </button>
-          <div className="flex flex-col gap-6">
-            {navLinks.map((link, i) => (
-              <Link 
-                key={link.name} 
-                href={link.href}
+      <div 
+        className={`fixed inset-0 bg-bg-primary z-[2000] flex flex-col justify-center px-10 transition-opacity duration-500 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <button className="absolute top-6 right-6 text-text-primary" onClick={() => setIsOpen(false)}>
+          <X size={32} />
+        </button>
+        <div className="mobile-menu-links flex flex-col gap-6">
+          {navLinks.map((link) => (
+            <div key={link.name} className="overflow-hidden">
+              <div className="mobile-link-item translate-y-[100%] opacity-0">
+                <Link 
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="font-display text-4xl font-bold text-text-primary hover:text-accent-blue transition-colors duration-200 block"
+                >
+                  {link.name}
+                </Link>
+              </div>
+            </div>
+          ))}
+          <div className="overflow-hidden mt-6">
+            <div className="mobile-link-item translate-y-[100%] opacity-0">
+              <Link
+                href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="font-display text-4xl font-bold text-text-primary hover:text-accent-blue transition-colors duration-200"
+                className="inline-block bg-accent-blue text-white text-center font-body text-sm font-semibold tracking-wider uppercase px-6 py-4 rounded w-full"
               >
-                {link.name}
+                BOOK A CALL &rarr;
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              onClick={() => setIsOpen(false)}
-              className="mt-6 inline-block bg-accent-blue text-white text-center font-body text-sm font-semibold tracking-wider uppercase px-6 py-4 rounded"
-            >
-              BOOK A CALL &rarr;
-            </Link>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 }

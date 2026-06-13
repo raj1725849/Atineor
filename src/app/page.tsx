@@ -4,6 +4,8 @@ import ServicesSection from "@/components/home/ServicesSection";
 import AboutSection from "@/components/home/AboutSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import ResultsSection from "@/components/home/ResultsSection";
+import SelectedWork from "@/components/home/SelectedWork";
+import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
 
 export default function Home() {
@@ -15,7 +17,10 @@ export default function Home() {
       <AboutSection />
       <ProcessSection />
       <ResultsSection />
+      <SelectedWork />
+      <FAQSection />
       <CTASection />
     </div>
   );
 }
+

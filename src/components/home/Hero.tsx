@@ -50,7 +50,7 @@ export default function Hero() {
   return (
     <section 
       ref={heroRef}
-      className="relative min-h-[100dvh] flex flex-col justify-center px-6 lg:px-20 overflow-hidden bg-bg-primary pt-20"
+      className="relative min-h-[100dvh] flex flex-col justify-center px-5 lg:px-20 overflow-hidden bg-bg-primary pt-[100px] lg:pt-20"
     >
       <HeroBackground />
 
@@ -63,7 +63,7 @@ export default function Hero() {
             <span>INTELLIGENT AUTOMATION</span>
           </div>
 
-          <div className="font-display font-extrabold text-[clamp(48px,9vw,112px)] tracking-tighter leading-[0.88]">
+          <div className="font-display font-extrabold text-[clamp(40px,11vw,72px)] md:text-[clamp(48px,9vw,112px)] tracking-[-0.03em] md:tracking-tighter leading-[0.88]">
             <div ref={line1} className="overflow-hidden opacity-0 text-text-primary">Automate.</div>
             <div ref={line2} className="overflow-hidden opacity-0 text-text-primary">Accelerate.</div>
             <div ref={line3} className="overflow-hidden opacity-0 text-accent-blue-light">Dominate.</div>
@@ -72,10 +72,10 @@ export default function Hero() {
 
         <div 
           ref={descRef} 
-          className="lg:col-span-4 flex flex-col justify-end items-start lg:items-end opacity-0 lg:text-right pt-8 lg:pt-0"
+          className="lg:col-span-4 flex flex-col justify-end items-start lg:items-end opacity-0 lg:text-right mt-[40px] lg:mt-0"
         >
-          <div className="max-w-[320px]">
-            <p className="font-body text-text-secondary text-sm md:text-base leading-relaxed mb-8">
+          <div className="w-full max-w-none lg:max-w-[320px]">
+            <p className="font-body text-text-secondary text-sm md:text-base leading-relaxed mb-6 lg:mb-8">
               We build intelligent business systems that eliminate manual operations — so your team closes deals instead of chasing them.
             </p>
             <Link 
@@ -92,7 +92,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <div 
         ref={scrollRef} 
-        className="absolute bottom-8 left-6 lg:left-20 flex flex-col items-start gap-3 opacity-0 z-10"
+        className="hidden md:flex absolute bottom-8 left-6 lg:left-20 flex-col items-start gap-3 opacity-0 z-10"
       >
         <span className="font-mono text-[10px] text-text-muted tracking-widest uppercase">SCROLL</span>
         <div className="w-[1px] h-8 bg-text-muted relative overflow-hidden">

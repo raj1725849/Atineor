@@ -4,5 +4,5 @@ import Footer from './Footer';
 
 test('renders footer brand details', () => {
   render(<Footer />);
-  expect(screen.getByText('© 2025 ATINEOR. ALL RIGHTS RESERVED.')).toBeInTheDocument();
+  expect(screen.getByText('© 2026 ATINEOR. ALL RIGHTS RESERVED.')).toBeInTheDocument();
 });

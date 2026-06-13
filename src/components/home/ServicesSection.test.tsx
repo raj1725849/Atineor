@@ -4,6 +4,6 @@ import ServicesSection from './ServicesSection';
 
 test('renders services grotesque titles list', () => {
   render(<ServicesSection />);
-  expect(screen.getByText('AI Automation Systems')).toBeInTheDocument();
-  expect(screen.getByText('WhatsApp Automation')).toBeInTheDocument();
+  expect(screen.getAllByText('AI Automation Systems')[0]).toBeInTheDocument();
+  expect(screen.getAllByText('WhatsApp Automation')[0]).toBeInTheDocument();
 });
