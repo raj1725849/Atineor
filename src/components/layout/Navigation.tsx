@@ -54,54 +54,56 @@ export default function Navigation() {
   const isContactPage = pathname === '/contact';
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 w-full h-[72px] z-[1000] flex items-center justify-between px-6 lg:px-20 transition-all duration-500 ${
-        scrolled 
-          ? 'bg-bg-primary/90 backdrop-blur-md border-b border-white/5' 
-          : 'bg-transparent'
-      }`}
-      style={isContactPage ? { backgroundColor: scrolled ? 'rgba(240,240,240,0.9)' : 'transparent', borderBottomColor: scrolled ? 'rgba(0,0,0,0.06)' : 'transparent' } : {}}
-    >
-      <Link href="/" className={`font-display text-lg font-extrabold tracking-[0.15em] ${isContactPage ? 'text-black' : 'text-text-primary'}`}>
-        ATINEOR
-      </Link>
-
-      {/* Desktop Links */}
-      <div className="hidden md:flex items-center gap-8">
-        {navLinks.map((link) => (
-          <Link 
-            key={link.name} 
-            href={link.href}
-            className={`font-body text-xs tracking-widest uppercase relative pb-1 transition-colors duration-200 ${
-              pathname === link.href 
-                ? (isContactPage ? 'text-black font-medium' : 'text-text-primary') 
-                : (isContactPage ? 'text-neutral-500 hover:text-black' : 'text-text-secondary hover:text-text-primary')
-            }`}
-          >
-            {link.name}
-          </Link>
-        ))}
-      </div>
-
-      {/* Desktop CTA */}
-      <div className="hidden md:block">
-        <MagneticButton>
-          <Link 
-            href="/contact"
-            className="inline-block bg-gradient-to-r from-accent-blue to-accent-blue/80 hover:scale-[1.02] text-white font-body text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded border border-accent-blue/30 shadow-md transition-all duration-300"
-          >
-            BOOK A CALL &rarr;
-          </Link>
-        </MagneticButton>
-      </div>
-
-      {/* Mobile Hamburger toggle */}
-      <button 
-        className={`md:hidden p-2 ${isContactPage ? 'text-black' : 'text-text-primary'}`}
-        onClick={() => setIsOpen(!isOpen)}
+    <>
+      <nav 
+        className={`fixed top-0 left-0 w-full h-[72px] z-[1000] flex items-center justify-between px-6 lg:px-20 transition-all duration-500 ${
+          scrolled 
+            ? 'bg-bg-primary/90 backdrop-blur-md border-b border-white/5' 
+            : 'bg-transparent'
+        }`}
+        style={isContactPage ? { backgroundColor: scrolled ? 'rgba(240,240,240,0.9)' : 'transparent', borderBottomColor: scrolled ? 'rgba(0,0,0,0.06)' : 'transparent' } : {}}
       >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+        <Link href="/" className={`font-display text-lg font-extrabold tracking-[0.15em] ${isContactPage ? 'text-black' : 'text-text-primary'}`}>
+          ATINEOR
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <Link 
+              key={link.name} 
+              href={link.href}
+              className={`font-body text-xs tracking-widest uppercase relative pb-1 transition-colors duration-200 ${
+                pathname === link.href 
+                  ? (isContactPage ? 'text-black font-medium' : 'text-text-primary') 
+                  : (isContactPage ? 'text-neutral-500 hover:text-black' : 'text-text-secondary hover:text-text-primary')
+              }`}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </div>
+
+        {/* Desktop CTA */}
+        <div className="hidden md:block">
+          <MagneticButton>
+            <Link 
+              href="/contact"
+              className="inline-block bg-gradient-to-r from-accent-blue to-accent-blue/80 hover:scale-[1.02] text-white font-body text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded border border-accent-blue/30 shadow-md transition-all duration-300"
+            >
+              BOOK A CALL &rarr;
+            </Link>
+          </MagneticButton>
+        </div>
+
+        {/* Mobile Hamburger toggle */}
+        <button 
+          className={`md:hidden p-2 ${isContactPage ? 'text-black' : 'text-text-primary'}`}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
 
       {/* Mobile menu overlay */}
       <div 
@@ -139,6 +141,6 @@ export default function Navigation() {
           </div>
         </div>
       </div>
-    </nav>
+    </>
   );
 }

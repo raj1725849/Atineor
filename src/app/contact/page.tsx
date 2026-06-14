@@ -19,7 +19,7 @@ export default function ContactPage() {
         {/* Left Column (span 5) */}
         <div className="md:col-span-5 flex flex-col justify-between md:min-h-[440px]">
           <div>
-            <h1 className="font-display font-extrabold text-[clamp(64px,11vw,140px)] tracking-tighter leading-[0.8] text-black select-none uppercase">
+            <h1 className="font-display font-extrabold text-[clamp(48px,11vw,140px)] tracking-tighter leading-[0.8] text-black select-none uppercase break-words">
               Contact
             </h1>
           </div>
@@ -30,58 +30,20 @@ export default function ContactPage() {
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-blue transition-colors duration-300 font-bold uppercase">LinkedIn</a>
             <a href="https://behance.net" target="_blank" rel="noopener noreferrer" className="hover:text-accent-blue transition-colors duration-300 font-bold uppercase">Behance</a>
             <div className="h-[1px] w-8 bg-neutral-300 my-2" />
-            <a href="mailto:hello@atineor.com" className="hover:text-accent-blue transition-colors duration-300 font-bold">hello@atineor.com</a>
+            <a href="mailto:hello@atineor.com" className="hover:text-accent-blue transition-colors duration-300 font-bold break-all">hello@atineor.com</a>
           </div>
         </div>
 
         {/* Middle Column (span 4) */}
-        <div className="md:col-span-4 flex flex-col gap-12">
-          <div className="font-body text-neutral-600 text-sm leading-relaxed max-w-[320px] text-justify">
+        <div className="md:col-span-4 flex flex-col justify-center gap-12">
+          <div className="font-body text-neutral-600 text-sm leading-relaxed max-w-[320px] text-justify md:mt-12">
             Looking to eliminate manual bottlenecks? Eager to collaborate on building next-generation intelligent business systems.
-          </div>
-          
-          {/* Horizontal Video Card */}
-          <div className="relative border border-neutral-300/60 bg-neutral-100/50 overflow-hidden w-full aspect-[4/3] max-w-[360px] shadow-sm mx-auto md:mx-0">
-            <video 
-              src="/refrence asset/refreence 1.mp4" 
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
-            />
-            <div className="absolute inset-0 bg-accent-blue/5 mix-blend-color pointer-events-none" />
-            
-            {/* Plus signs in corners */}
-            <span className="absolute top-2 left-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute top-2 right-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute bottom-2 left-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute bottom-2 right-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
           </div>
         </div>
 
         {/* Right Column (span 3) */}
-        <div className="md:col-span-3 flex flex-col items-center md:items-end justify-between md:min-h-[440px]">
-          {/* Vertical Video Card */}
-          <div className="relative border border-neutral-300/60 bg-neutral-100/50 overflow-hidden w-full aspect-[3/4] max-w-[280px] shadow-sm mb-12 md:mb-0">
-            <video 
-              src="/refrence asset/refreence 1.mp4" 
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
-            />
-            <div className="absolute inset-0 bg-accent-blue/5 mix-blend-color pointer-events-none" />
-            
-            {/* Plus signs in corners */}
-            <span className="absolute top-2 left-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute top-2 right-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute bottom-2 left-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-            <span className="absolute bottom-2 right-2 text-neutral-400 font-mono text-[10px] font-semibold select-none">+</span>
-          </div>
-
-          <div className="font-body text-neutral-600 text-sm leading-relaxed max-w-[280px] md:text-right text-justify">
+        <div className="md:col-span-3 flex flex-col items-start md:items-end justify-center md:min-h-[440px]">
+          <div className="font-body text-neutral-600 text-sm leading-relaxed max-w-[280px] md:text-right text-justify mt-4 md:mt-12">
             We deploy intelligent systems worldwide, supporting ambitious projects and enterprise collaborations.
           </div>
         </div>
@@ -167,7 +129,7 @@ export default function ContactPage() {
               <div className="mt-4">
                 <button 
                   type="submit"
-                  className="inline-block bg-black hover:bg-accent-blue text-white font-body text-xs font-semibold tracking-wider uppercase px-8 py-5 rounded transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98] cursor-pointer"
+                  className="w-full md:w-auto inline-block bg-black hover:bg-accent-blue text-white font-body text-xs font-semibold tracking-wider uppercase px-8 py-5 rounded transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98] cursor-pointer text-center"
                 >
                   Send Message &rarr;
                 </button>
