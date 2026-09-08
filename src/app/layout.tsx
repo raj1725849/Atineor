@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Syne, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
@@ -58,6 +59,19 @@ export default function RootLayout({
           </main>
           <Footer />
         </PageTransition>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-E3VZBQEYT5"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-E3VZBQEYT5');
+          `}
+        </Script>
       </body>
     </html>
   );
